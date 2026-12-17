@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星空 · 三版对照</title>
+<style>
+:root{color-scheme:dark;--bg:#090c10;--line:#27303a;--fg:#ecf1f6;--dim:#a1acb8;--hi:#f0c58c;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--bg);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--fg);padding:0 3.8vw 24px;max-width:2400px}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+button{padding:0;background:none;border:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
+header,nav,.row,.toolbar,.caps,.strip,figcaption,footer,.pairHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:24px 0 18px;border-bottom:1px solid var(--line)}
+h1,h2,p,figure{margin:0}
+h1{font-size:21px;letter-spacing:4px;font-weight:550}
+.sign{color:var(--hi);width:28px;height:28px}
+.note,footer{color:var(--dim);font-size:13px}
+.hotkey{font:12px var(--mono);display:inline-block;border:1px solid #343d49;padding:3px 6px;margin:0 4px;border-radius:4px;color:var(--fg)}
+.index{font:13px var(--mono);letter-spacing:1px;color:var(--hi)}
+.toolbar{margin:24px 0 20px;flex-wrap:wrap}
+h2{font:500 21px var(--mono);letter-spacing:.04em}
+.arrow{font-size:18px;color:#c8d2df;text-align:center;width:36px;height:36px;border-radius:50%;border:1px solid #343c47;line-height:1.2}
+.arrow:hover,nav button:hover,.mini:hover{color:#fff;background:#28313b}
+nav{gap:2px;border:1px solid var(--line);background:#0e1319;border-radius:9px;padding:4px}
+nav button{display:block;color:#aab6c4;font-size:13px;padding:6px 15px;border-radius:6px;transition:background .16s;white-space:nowrap}
+nav button[aria-pressed=true]{color:#101419;background:#e5e9ef;font-weight:600}
+#trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,1.25vw,26px)}
+figcaption{padding:0 0 11px;font-size:15px}
+.dim{font:12px var(--mono);color:#94a3b6;letter-spacing:.025em}
+.pane,.pic,.mini img,#wipe{display:block;aspect-ratio:3/2;width:100%;object-fit:cover}
+.pane{overflow:hidden;cursor:zoom-in;position:relative;background:#0d131a;border-radius:5px;box-shadow:0 0 0 1px #1a232f}
+.pane:after{content:"↗";position:absolute;right:10px;bottom:10px;background:#0009;font-size:17px;width:30px;line-height:30px;border-radius:50%;opacity:0}
+.pane:hover:after{opacity:1}
+.caps{margin:18px 0 22px;flex-wrap:wrap}
+.caps p{color:#b5becb}
+a{font:13px var(--mono);color:var(--hi);border-bottom:1px solid #67513b}
+a:hover{color:white}
+.strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:9px;border-top:1px solid var(--line);padding:20px 0}
+.mini{border-radius:4px;text-align:left;min-width:0;color:var(--dim)}
+.mini img{border-radius:4px;opacity:.73;outline:1px solid #273342}
+.mini span{display:block;margin-top:6px;font:12px var(--mono);letter-spacing:.045em}
+.mini[aria-current=true]{color:var(--hi)}
+.mini:hover img,.mini[aria-current=true] img{opacity:1}
+.mini[aria-current=true] img{outline:2px solid var(--hi);outline-offset:2px}
+footer{border-top:1px solid var(--line);padding-top:14px;font-size:12px;flex-wrap:wrap}
+#wipe{position:relative;overflow:hidden;max-width:min(100%,max(520px,85vh));margin:auto;background:#10151c;--stop:50%;border-radius:5px;touch-action:pan-y;user-select:none}
+#wipe img,#split{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+#left{clip-path:inset(0 calc(100% - var(--stop)) 0 0)}
+#split{opacity:0;margin:0;cursor:ew-resize}
+#wipe:focus-within{outline:1px solid var(--hi);outline-offset:3px}
+.rule{background:#f9f7eeaa;width:1px;position:absolute;top:0;bottom:0;left:var(--stop);pointer-events:none}
+.rule:after{position:absolute;top:50%;transform:translate(-50%,-50%);content:"↔";text-align:center;font-size:20px;line-height:37px;width:37px;border-radius:100%;background:#f0eee8;color:#1b2430}
+.tag{position:absolute;top:12px;padding:4px 11px;background:#05090cb8;color:#fff;border-radius:4px;font-size:13px;pointer-events:none}
+#lt{left:12px}#rt{right:12px}
+dialog{border:0;padding:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#05070a}
+dialog::backdrop{background:#05070a}
+dialog[open]{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}
+#large{width:100%;height:calc(100dvh - 100px);object-fit:contain;min-height:0}
+#close{font-size:14px;padding:6px 14px;color:var(--dim)}
+[hidden]{display:none!important}
+@media(max-width:970px){.strip{grid-template-columns:repeat(7,minmax(0,1fr))}.toolbar{gap:16px}.dim{font-size:10px}.row{gap:10px}nav button{padding:6px 10px}.caps{align-items:flex-start}.hint{display:none}}
+@media(max-width:750px){body{padding:0 16px 20px}header{padding:16px 0 12px}.toolbar{margin:14px 0;gap:12px}.toolbar>.row,nav{width:100%}nav button{flex:1;padding:6px 2px;font-size:12px}#trio{grid-template-columns:1fr;gap:15px}figcaption{padding-bottom:6px}.dim{font-size:12px}.strip{gap:10px 6px}.mini span{font-size:10px}.note,.caps{font-size:12px}.caps{margin:14px 0}.arrow{width:32px;height:32px}dialog nav{width:auto;flex:1}.tag{font-size:11px}}
+</style>
+<header><div class="row"><svg class="sign" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m2 31 20-16M7 31l10-8M26 2q0 9 8 9-8 0-8 9 0-9-8-9 8 0 8-9Z"/><circle cx="7" cy="9" r="1"/><circle cx="29" cy="28" r="1"/></svg><h1>星空</h1><span class="note">三版对照</span></div><span class="hint note"><span class="hotkey">←</span><span class="hotkey">→</span> 切换照片　·　点击照片放大</span><span id="count" class="index"></span></header>
+<main>
+<div class="toolbar">
+<div class="row"><button id="prev" class="arrow" aria-label="上一张">←</button><h2 id="name" aria-live="polite"></h2><button id="next" class="arrow" aria-label="下一张">→</button></div>
+<nav id="modes" aria-label="对照方式"><button>三图并排</button><button>原片 / 传统</button><button>传统 / AI</button><button>原片 / AI</button></nav>
+</div>
+<section id="trio" aria-label="三版预览"></section>
+<section id="wipe" hidden><img id="right" alt=""><img id="left" alt=""><div class="rule"></div><span class="tag" id="lt"></span><span class="tag" id="rt"></span><input type="range" id="split" min="0" max="100" value="50" aria-label="拖动分隔线"></section>
+<div class="caps"><p id="tip"></p><div class="row"><a id="original" target="_blank" rel="noopener">原片预览 ↗</a><a id="jpeg" target="_blank" rel="noopener">传统预览 ↗</a><a id="png" target="_blank" rel="noopener">AI PNG ↗</a></div></div>
+<div id="strip" class="strip" aria-label="全部照片"></div>
+</main>
+<footer><span>标注尺寸为公开预览图的像素尺寸。</span><span>AI 生成式精修可能改变星点、流星和前景细节。</span></footer>
+<dialog id="viewer"><div class="row"><button id="back" class="arrow" aria-label="上一张">←</button><nav id="versions" aria-label="查看版本"><button>原片</button><button>传统</button><button>AI</button></nav><button id="forward" class="arrow" aria-label="下一张">→</button><button id="close">关闭 ×</button></div><img id="large" alt=""></dialog>
+<script>
+const ids=[7056,7118,7225,7235,7280,7306,7882,8017,8213,8248,8371,8384,8478,8480];
+const labels=['原片','传统精修','AI 精修'],sizes=['1600 × 1066','2064 × 1376','1536 × 1024'];
+const detail={7056:'传统版取自原始底图和可见流星图层，去除了矩形接缝。',8213:'原文件已含流星合成图层，传统版沿用原有构图。',7882:'传统版保留了原片中亮星周围的光晕。',8384:'两版都减弱了右下角的红光，保留山脊上方的暖色。',8480:'留意右下角的红光和山脊边的金色云层。'};
+const el=id=>document.getElementById(id),viewer=el('viewer');
+let i=0,mode=0,variant=1;
+function sources(){const s='MTX_'+ids[i];return ['images/original/'+s+'.jpg','images/traditional/'+s+'.jpg','images/ai/'+s+'.png']}
+const thumbs=ids.map((id,j)=>{let b=document.createElement('button');b.className='mini';b.innerHTML='<img src="images/thumbs/MTX_'+id+'.jpg" alt=""><span>'+id+'</span>';b.onclick=()=>{i=j;show()};el('strip').append(b);return b});
+labels.forEach((label,j)=>{let fig=document.createElement('figure');fig.innerHTML='<figcaption><span>'+label+'</span><span class="dim">'+sizes[j]+'</span></figcaption><button class="pane"><img class="pic"></button>';fig.querySelector('button').onclick=()=>{variant=j;viewer.showModal();enlarge()};el('trio').append(fig)});
+function setButtons(id,no){Array.from(el(id).children).forEach((b,j)=>b.setAttribute('aria-pressed',j===no))}
+function enlarge(){setButtons('versions',variant);el('large').src=sources()[variant];el('large').alt=labels[variant]+' MTX_'+ids[i]}
+function show(){
+ const id=ids[i],s='MTX_'+id,files=sources();
+ el('name').textContent=s;el('count').textContent=String(i+1).padStart(2,'0')+' / '+ids.length;
+ el('trio').hidden=!!mode;el('wipe').hidden=!mode;
+ thumbs.forEach((b,j)=>b.setAttribute('aria-current',i===j));setButtons('modes',mode);
+ el('tip').textContent=mode?'左右拖动分隔线，对照同一位置的细节。':detail[id]||'点击任一照片放大，可在三个版本之间切换。';
+ if(mode){const [l,r]=[null,[0,1],[1,2],[0,2]][mode];el('left').src=files[l];el('right').src=files[r];el('lt').textContent=labels[l];el('rt').textContent=labels[r];el('left').alt=labels[l]+s;el('right').alt=labels[r]+s}
+ else document.querySelectorAll('.pic').forEach((p,j)=>{p.src=files[j];p.alt=labels[j]+' '+s});
+ el('original').href=files[0];el('jpeg').href=files[1];el('png').href=files[2];
+ if(viewer.open)enlarge();
+}
+function step(d){i=(i+ids.length+d)%ids.length;show()}
+el('prev').onclick=el('back').onclick=()=>step(-1);el('next').onclick=el('forward').onclick=()=>step(1);el('close').onclick=()=>viewer.close();
+el('split').oninput=e=>el('wipe').style.setProperty('--stop',e.target.value+'%');
+Array.from(el('modes').children).forEach((b,j)=>b.onclick=()=>{mode=j;show()});
+Array.from(el('versions').children).forEach((b,j)=>b.onclick=()=>{variant=j;enlarge()});
+document.addEventListener('keydown',e=>{if(e.altKey||e.metaKey||e.ctrlKey||e.target===el('split'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
+show();
+</script></html>
